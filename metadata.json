@@ -1,0 +1,6 @@
+{
+  "name": "DGFT IEC Certificate Builder",
+  "description": "Official Importer-Exporter Code (IEC) details form, schema validator, and print-ready DGFT certificate generator for government tenders.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
