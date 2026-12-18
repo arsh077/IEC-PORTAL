@@ -1,40 +1,31 @@
-export interface A4Placement {
+export interface ExactPdfPageLayout {
+  pageWidthMm: number;
+  pageHeightMm: number;
   x: number;
   y: number;
-  width: number;
-  height: number;
+  drawWidth: number;
+  drawHeight: number;
 }
 
-export function computeA4FitPlacement(
+export function computeExactPdfPageLayout(
   imgWidth: number,
   imgHeight: number,
   pageWidthMm = 210,
-  pageHeightMm = 297,
-  marginMm = 8
-): A4Placement {
-  const maxWidth = pageWidthMm - marginMm * 2;
-  const maxHeight = pageHeightMm - marginMm * 2;
+  marginMm = 3
+): ExactPdfPageLayout {
+  const safeWidth = imgWidth > 0 ? imgWidth : 740;
+  const safeHeight = imgHeight > 0 ? imgHeight : 910;
 
-  if (imgWidth <= 0 || imgHeight <= 0) {
-    return { x: marginMm, y: marginMm, width: maxWidth, height: maxHeight };
-  }
-
-  const ratio = imgHeight / imgWidth;
-  let drawWidth = maxWidth;
-  let drawHeight = drawWidth * ratio;
-
-  if (drawHeight > maxHeight) {
-    drawHeight = maxHeight;
-    drawWidth = drawHeight / ratio;
-  }
-
-  const x = (pageWidthMm - drawWidth) / 2;
-  const y = marginMm;
+  const drawWidth = Number((pageWidthMm - marginMm * 2).toFixed(2));
+  const drawHeight = Number(((drawWidth * safeHeight) / safeWidth).toFixed(2));
+  const pageHeightMm = Number((drawHeight + marginMm * 2).toFixed(2));
 
   return {
-    x: Number(x.toFixed(2)),
-    y: Number(y.toFixed(2)),
-    width: Number(drawWidth.toFixed(2)),
-    height: Number(drawHeight.toFixed(2)),
+    pageWidthMm,
+    pageHeightMm,
+    x: marginMm,
+    y: marginMm,
+    drawWidth,
+    drawHeight,
   };
 }

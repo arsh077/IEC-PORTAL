@@ -1,6 +1,6 @@
 import { toPng } from 'html-to-image';
 import { jsPDF } from 'jspdf';
-import { computeA4FitPlacement } from './pdfGeometry';
+import { computeExactPdfPageLayout } from './pdfGeometry';
 
 async function waitForImages(container: HTMLElement): Promise<void> {
   const imgs = Array.from(container.querySelectorAll('img'));
@@ -42,21 +42,23 @@ export async function exportCertificateToPdf(
     },
   });
 
+  const layout = computeExactPdfPageLayout(width, height, 210, 3);
+  const orientation = layout.pageHeightMm >= layout.pageWidthMm ? 'portrait' : 'landscape';
+
   const pdf = new jsPDF({
-    orientation: 'portrait',
+    orientation,
     unit: 'mm',
-    format: 'a4',
+    format: [layout.pageWidthMm, layout.pageHeightMm],
     compress: true,
   });
 
-  const placement = computeA4FitPlacement(width, height);
   pdf.addImage(
     dataUrl,
     'PNG',
-    placement.x,
-    placement.y,
-    placement.width,
-    placement.height,
+    layout.x,
+    layout.y,
+    layout.drawWidth,
+    layout.drawHeight,
     undefined,
     'FAST'
   );

@@ -81,7 +81,7 @@ test('buildDgftQrPayload includes IEC code, firm name, and file number', () => {
   assert.ok(qr.includes('FILE:MUMIECPAPPLY00001470AM23'));
 });
 
-import { computeA4FitPlacement } from './pdfGeometry';
+import { computeExactPdfPageLayout } from './pdfGeometry';
 
 test('randomizer helpers generate valid PAN/IEC, DGFT file number, and GeM tender ref', () => {
   const iecPrivate = generateRandomIecCode('Private Limited');
@@ -95,16 +95,15 @@ test('randomizer helpers generate valid PAN/IEC, DGFT file number, and GeM tende
   assert.match(tender, /^GEM\/202[5-7]\/B\/[1-9]\d{6}$/);
 });
 
-test('computeA4FitPlacement fits certificate proportionally inside A4 portrait margins', () => {
-  const placement = computeA4FitPlacement(740, 910);
-  assert.equal(placement.x, 8);
-  assert.equal(placement.y, 8);
-  assert.equal(placement.width, 194);
-  assert.ok(placement.height <= 281);
-  assert.ok(placement.height > 230);
+test('computeExactPdfPageLayout matches certificate preview dimensions with minimal margin', () => {
+  const layout = computeExactPdfPageLayout(740, 910, 210, 3);
+  assert.equal(layout.pageWidthMm, 210);
+  assert.equal(layout.x, 3);
+  assert.equal(layout.y, 3);
+  assert.equal(layout.drawWidth, 204);
+  assert.equal(layout.pageHeightMm, Number((layout.drawHeight + 6).toFixed(2)));
 
-  const tallPlacement = computeA4FitPlacement(500, 1200);
-  assert.equal(tallPlacement.height, 281);
-  assert.ok(tallPlacement.width < 194);
-  assert.ok(tallPlacement.x > 8);
+  const tallLayout = computeExactPdfPageLayout(740, 1020, 210, 3);
+  assert.ok(tallLayout.pageHeightMm > layout.pageHeightMm);
+  assert.equal(tallLayout.pageHeightMm, Number((tallLayout.drawHeight + 6).toFixed(2)));
 });

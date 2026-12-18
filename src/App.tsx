@@ -371,7 +371,7 @@ export default function App() {
                     className="print-size-wrapper mx-auto"
                     style={{
                       width: previewZoom === 0.85 ? '629px' : '740px',
-                      height: previewZoom === 0.85 ? '775px' : '910px',
+                      minHeight: previewZoom === 0.85 ? '775px' : '910px',
                     }}
                   >
                     <IecCertificatePreview
