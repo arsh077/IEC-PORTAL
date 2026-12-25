@@ -1,5 +1,5 @@
 import React from 'react';
-import { Lock, Unlock, RotateCcw, Trash2, Save, Shuffle } from 'lucide-react';
+import { RotateCcw, Trash2, Save, Shuffle } from 'lucide-react';
 import {
   IecFormData,
   IecValidationErrors,
@@ -103,7 +103,6 @@ export const IecForm: React.FC<IecFormProps> = ({
     'w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-700/15 transition-colors';
   const inputErrorClass =
     'border-red-600 focus:border-red-600 focus:ring-red-600/15 bg-red-50/40';
-  const readOnlyClass = 'bg-slate-100 text-slate-700 cursor-not-allowed';
 
   return (
     <form onSubmit={onSaveDraft} noValidate className="space-y-6">
@@ -142,24 +141,6 @@ export const IecForm: React.FC<IecFormProps> = ({
           <legend className="text-xs font-semibold uppercase tracking-wider text-slate-500">
             01. Official DGFT Identifiers
           </legend>
-          <button
-            type="button"
-            onClick={onToggleReadOnly}
-            aria-pressed={readOnlyUnlocked}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-blue-700 hover:text-blue-800 whitespace-nowrap shrink-0"
-          >
-            {readOnlyUnlocked ? (
-              <>
-                <Unlock className="w-3.5 h-3.5" aria-hidden="true" />
-                Lock Read-Only Fields
-              </>
-            ) : (
-              <>
-                <Lock className="w-3.5 h-3.5" aria-hidden="true" />
-                Unlock Read-Only Fields
-              </>
-            )}
-          </button>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -186,14 +167,13 @@ export const IecForm: React.FC<IecFormProps> = ({
               name="iec_number"
               type="text"
               value={data.iec_number}
-              readOnly={!readOnlyUnlocked}
               onChange={(e) => updateField('iec_number', e.target.value.toUpperCase())}
               placeholder="AAAPB9964C"
               maxLength={10}
               aria-invalid={Boolean(errors.iec_number)}
               className={`${inputBaseClass} font-mono uppercase ${
-                !readOnlyUnlocked ? readOnlyClass : ''
-              } ${errors.iec_number ? inputErrorClass : ''}`}
+                errors.iec_number ? inputErrorClass : ''
+              }`}
             />
             {errors.iec_number && (
               <p role="alert" className="mt-1 text-xs text-red-600">
@@ -250,13 +230,12 @@ export const IecForm: React.FC<IecFormProps> = ({
               name="file_number"
               type="text"
               value={data.file_number}
-              readOnly={!readOnlyUnlocked}
               onChange={(e) => updateField('file_number', e.target.value.toUpperCase())}
               placeholder="MUMIECPAPPLY00001470AM23"
               aria-invalid={Boolean(errors.file_number)}
               className={`${inputBaseClass} font-mono uppercase ${
-                !readOnlyUnlocked ? readOnlyClass : ''
-              } ${errors.file_number ? inputErrorClass : ''}`}
+                errors.file_number ? inputErrorClass : ''
+              }`}
             />
             {errors.file_number && (
               <p role="alert" className="mt-1 text-xs text-red-600">
